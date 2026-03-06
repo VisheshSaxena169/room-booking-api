@@ -1,0 +1,25 @@
+Ques.1: How do you prevent overlapping bookings?
+
+Answer: Overlapping bookings are prevented by checking if any existing booking has dates that overlap with the requested dates.
+
+checkInDate: { $lt: new Date(checkOutDate) },
+checkOutDate: { $gt: new Date(checkInDate) }
+
+If such a booking exists, the system rejects the request and returns "Room already booked for selected dates".
+
+
+Ques.2: What happens if two users try to book at the same time?
+
+Answer:The booking process uses MongoDB transactions with mongoose sessions.
+If two users try to book the same room simultaneously, the transaction ensures that only one booking is committed, and the other transaction is aborted, preventing double booking.
+
+
+Ques.3: How would you scale this system in the future?
+
+Answer: To scale the system:
+
+Add MongoDB indexes on roomId, checkInDate, and checkOutDate for faster queries.
+
+Use caching (Redis) for frequently checked room availability.
+
+Deploy the API using load balancing and microservices architecture to handle high traffic.

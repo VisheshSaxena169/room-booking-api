@@ -1,0 +1,219 @@
+{
+  "info": {
+    "_postman_id": "18643d95-83cf-4de1-99d3-a4195cdfa462",
+    "name": "Room booking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39962077",
+    "_collection_link": "https://go.postman.co/collection/39962077-18643d95-83cf-4de1-99d3-a4195cdfa462?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"test_test\",\r\n    \"email\":\"test2@test.com\",\r\n    \"password\": \"test123\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\":\"test2@test.com\",\r\n    \"password\": \"test123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Room",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n \"roomNumber\": 101,\r\n \"type\": \"Single\",\r\n \"price\": 2000,\r\n \"capacity\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/rooms/create",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get ALL Room",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/rooms/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Room ByID",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/rooms/69aafdd1673051e4c8cfd85f",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "rooms",
+            "69aafdd1673051e4c8cfd85f"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Room-availability",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/bookings/availability?checkInDate=2026-04-01&checkOutDate=2026-04-05",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bookings",
+            "availability"
+          ],
+          "query": [
+            {
+              "key": "checkInDate",
+              "value": "2026-04-01"
+            },
+            {
+              "key": "checkOutDate",
+              "value": "2026-04-05"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Room booking",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n \"roomId\": \"69aafdd1673051e4c8cfd85f\",\r\n \"checkInDate\": \"2026-04-01\",\r\n \"checkOutDate\": \"2026-04-05\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bookings/book",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bookings",
+            "book"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
